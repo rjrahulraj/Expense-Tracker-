@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-30T16:58:09.788Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 355981,
+      "turns": 8,
+      "files": 1,
+      "netLines": 2,
+      "toolCallsTotal": 3,
+      "toolSuccessRate": 100,
+      "totalCostUSD": 0.18787890000000002,
+      "cacheReadCostUSD": 0.08638190000000001,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "rahul_raj1@epam.com",
+    "periodStart": "2026-11-30T16:52:09.479Z",
+    "periodEnd": "2026-11-30T16:58:05.460Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "015eb395-dc48-4aeb-8124-1f5b12cd53bf",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "Add two links to the footer in @templates/base.html: - \"Terms and Conditions\" - \"Privacy Policy\" Both should be plain text links, no special styling needed for now. Point both to \"#\" as placeholder hrefs since the pages don't exist yet. Do not modify anything else on the page.",
+      "project": "C:\\Users\\RahulRaj1\\Desktop\\expense-tracker",
+      "branch": "main",
+      "startTime": 1796057529479,
+      "durationMs": 355981,
+      "turns": 8,
+      "fileOps": 1,
+      "linesAdded": 2,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 2,
+      "filesChanged": 1,
+      "filesWritten": 0,
+      "filesEdited": 1,
+      "toolCallsTotal": 3,
+      "toolCallsSuccess": 3,
+      "toolCallsFailure": 0,
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "languages": [],
+      "tools": [
+        {
+          "toolName": "Bash",
+          "totalCalls": 2,
+          "successCount": 2,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Edit",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 16,
+        "output": 1117,
+        "cacheRead": 392645,
+        "cacheCreation": 20267,
+        "cacheCreation1h": 20267,
+        "total": 414045
+      },
+      "costUSD": 0.18787890000000002,
+      "cacheReadCostUSD": 0.08638190000000001,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-5",
+          "tokens": {
+            "input": 16,
+            "output": 1117,
+            "cacheRead": 392645,
+            "cacheCreation": 20267,
+            "cacheCreation1h": 20267,
+            "total": 414045
+          },
+          "costUSD": 0.18787890000000002,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\RahulRaj1\\.claude\\projects\\C--Users-RahulRaj1-Desktop-expense-tracker\\590c367e-508f-4721-9986-4d49083e3795.jsonl",
+      "costSeries": [
+        {
+          "t": 1796057671424,
+          "cost": 0.09264750000000001,
+          "tokens": 51001
+        },
+        {
+          "t": 1796057673762,
+          "cost": 0.10571462000000001,
+          "tokens": 102108
+        },
+        {
+          "t": 1796057805207,
+          "cost": 0.11864248000000001,
+          "tokens": 153461
+        },
+        {
+          "t": 1796057851343,
+          "cost": 0.13539042,
+          "tokens": 205406
+        },
+        {
+          "t": 1796057855909,
+          "cost": 0.14862848,
+          "tokens": 257310
+        },
+        {
+          "t": 1796057862565,
+          "cost": 0.16179592,
+          "tokens": 309423
+        },
+        {
+          "t": 1796057865020,
+          "cost": 0.17432184,
+          "tokens": 361608
+        },
+        {
+          "t": 1796057870284,
+          "cost": 0.18787890000000002,
+          "tokens": 414045
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.170799,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1796057885460,
+      "rootOwnTokens": {
+        "input": 16,
+        "output": 1117,
+        "cacheRead": 392645,
+        "cacheCreation": 20267,
+        "cacheCreation1h": 20267,
+        "total": 414045
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1796057671424,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.0926475,
+          "tokens": 51001
+        },
+        {
+          "t": 1796057673762,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01306712,
+          "tokens": 51107
+        },
+        {
+          "t": 1796057805207,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01292786,
+          "tokens": 51353
+        },
+        {
+          "t": 1796057851343,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01674794,
+          "tokens": 51945
+        },
+        {
+          "t": 1796057855909,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01323806,
+          "tokens": 51904
+        },
+        {
+          "t": 1796057862565,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01316744,
+          "tokens": 52113
+        },
+        {
+          "t": 1796057865020,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01252592,
+          "tokens": 52185
+        },
+        {
+          "t": 1796057870284,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01355706,
+          "tokens": 52437
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}
