@@ -8,4 +8,8 @@ __pycache__/
 .claude/plans/
 
 
+
+
 file.txt
+prompt.txt
+instructions.txt
