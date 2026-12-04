@@ -26,6 +26,9 @@
     </nav>
 
     <main class="main-content">
+        {% for message in get_flashed_messages() %}
+        <div class="flash-success">{{ message }}</div>
+        {% endfor %}
         {% block content %}{% endblock %}
     </main>
 
