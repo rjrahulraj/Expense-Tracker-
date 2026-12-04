@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-02T07:12:26.005Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 2,
+      "durationMs": 4626788,
+      "turns": 3,
+      "files": 2,
+      "netLines": 0,
+      "toolCallsTotal": 3,
+      "toolSuccessRate": 100,
+      "totalCostUSD": 0.30252838000000004,
+      "cacheReadCostUSD": 0.03403818000000001,
+      "pricedSessions": 2
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 2,
+        "priced": 2,
+        "withLog": 2
+      }
+    ],
+    "userEmail": "rahul_raj1@epam.com",
+    "periodStart": "2026-12-02T06:00:24.209Z",
+    "periodEnd": "2026-12-02T06:00:24.209Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "a79eec27-e111-4e87-9a04-3aa7337d0a84-db5b59a7-e579-4b39-8c79-e89b33334b7d",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "## Context Usage **Model:** claude-sonnet-5 **Tokens:** 26.3k / 1m (3%) ### Estimated usage by category | Category | Tokens | Percentage | |----------|--------|------------| | System prompt | 6.3k | 0.6% | | System tools | 13.3k | 1.3% | | MCP server instructions | 246 | 0.0% | | MCP tools (deferred) | 7.6k | 0.8% | | System tools (deferred) | 10.7k | 1.1% | | Memory files | 1.9k | 0.2% | | Skills | 4.5k | 0.4% | | Messages | 86 | 0.0% | | Free space | 940.7k | 94.1% | | Autocompact buffer | 33k | 3.3% | ### Other MCP tools, by server | Server | Tools | Tokens if all were loaded | |--------|-------|---------------------------| | epam-gitlab | 40 | 7.5k | | ide | 2 | 157 | ### Memory Files | Type | Path | Tokens | |------|------|--------| | Project | C:\\Users\\RahulRaj1\\Desktop\\expense-tracker\\CLAUDE.md | 1.9k | | AutoMem | C:\\Users\\RahulRaj1\\.claude\\projects\\C--Users-RahulRaj1-Desktop-expense-tracker\\memory\\MEMORY.md | 32 | ### Skills | Skill | Source | Tokens | |-------|--------|--------| | dataviz | Built-in | ~480 | | claude-api | Built-in | ~390 | | codemie:codemie-sdk | Plugin (codemie) | ~370 | | codemie:msgraph | Plugin (codemie) | ~320 | | code-review | Built-in | ~280 | | codemie:report-issue | Plugin (codemie) | ~270 | | codemie:codemie-assistant-builder | Plugin (codemie) | ~260 | | update-config | Built-in | ~240 | | codemie:codemie-analytics | Plugin (codemie) | ~220 | | codemie:codemie-humanizer | Plugin (codemie) | ~160 | | and 17 more | | ~1.5k |",
+      "project": "C:\\Users\\RahulRaj1\\Desktop\\expense-tracker",
+      "branch": "main",
+      "startTime": 1796190886187,
+      "durationMs": 333854,
+      "turns": 2,
+      "fileOps": 1,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 2,
+      "toolCallsSuccess": 2,
+      "toolCallsFailure": 0,
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "languages": [
+        "python"
+      ],
+      "tools": [
+        {
+          "toolName": "Bash",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Read",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 4,
+        "output": 648,
+        "cacheRead": 45931,
+        "cacheCreation": 54291,
+        "cacheCreation1h": 54291,
+        "total": 100874
+      },
+      "costUSD": 0.25612202,
+      "cacheReadCostUSD": 0.010104820000000002,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-5",
+          "tokens": {
+            "input": 4,
+            "output": 648,
+            "cacheRead": 45931,
+            "cacheCreation": 54291,
+            "cacheCreation1h": 54291,
+            "total": 100874
+          },
+          "costUSD": 0.25612202,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\RahulRaj1\\.claude\\projects\\C--Users-RahulRaj1-Desktop-expense-tracker\\db5b59a7-e579-4b39-8c79-e89b33334b7d.jsonl",
+      "costSeries": [
+        {
+          "t": 1796191213237,
+          "cost": 0.20643480000000003,
+          "tokens": 46327
+        },
+        {
+          "t": 1796191218427,
+          "cost": 0.25612202,
+          "tokens": 100874
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.2328382,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1796191220041,
+      "rootOwnTokens": {
+        "input": 4,
+        "output": 648,
+        "cacheRead": 45931,
+        "cacheCreation": 54291,
+        "cacheCreation1h": 54291,
+        "total": 100874
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1796191213237,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.2064348,
+          "tokens": 46327
+        },
+        {
+          "t": 1796191218427,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.04968722,
+          "tokens": 54547
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    },
+    {
+      "sessionId": "a79eec27-e111-4e87-9a04-3aa7337d0a84",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "",
+      "project": "C:\\Users\\RahulRaj1\\Desktop\\expense-tracker",
+      "branch": "main",
+      "startTime": 1796191224774,
+      "durationMs": 4292934,
+      "turns": 1,
+      "fileOps": 1,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 1,
+      "toolCallsSuccess": 1,
+      "toolCallsFailure": 0,
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "languages": [
+        "python"
+      ],
+      "tools": [
+        {
+          "toolName": "Read",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 4,
+        "output": 1589,
+        "cacheRead": 108788,
+        "cacheCreation": 1133,
+        "cacheCreation1h": 1133,
+        "total": 111514
+      },
+      "costUSD": 0.04640636000000001,
+      "cacheReadCostUSD": 0.023933360000000004,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-5",
+          "tokens": {
+            "input": 4,
+            "output": 1589,
+            "cacheRead": 108788,
+            "cacheCreation": 1133,
+            "cacheCreation1h": 1133,
+            "total": 111514
+          },
+          "costUSD": 0.04640636000000001,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\RahulRaj1\\.claude\\projects\\C--Users-RahulRaj1-Desktop-expense-tracker\\61242412-0440-40d9-9af3-beb13f15fb53.jsonl",
+      "costSeries": [
+        {
+          "t": 1796191229362,
+          "cost": 0.014163820000000002,
+          "tokens": 54618
+        },
+        {
+          "t": 1796191246516,
+          "cost": 0.04640636,
+          "tokens": 111514
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.042187600000000006,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1796195517708,
+      "rootOwnTokens": {
+        "input": 4,
+        "output": 1589,
+        "cacheRead": 108788,
+        "cacheCreation": 1133,
+        "cacheCreation1h": 1133,
+        "total": 111514
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1796191229362,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01416382,
+          "tokens": 54618
+        },
+        {
+          "t": 1796191246516,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.03224254,
+          "tokens": 56896
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

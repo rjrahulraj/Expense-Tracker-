@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-04T05:14:07.377Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 0,
+      "turns": 0,
+      "files": 0,
+      "netLines": 0,
+      "toolCallsTotal": 0,
+      "toolSuccessRate": 0,
+      "totalCostUSD": 0.30252838000000004,
+      "cacheReadCostUSD": 0.03403818000000001,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "rahul_raj1@epam.com",
+    "periodStart": "2026-12-02T07:12:58.586Z",
+    "periodEnd": "2026-12-02T07:12:58.586Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "dcd50be7-8b3e-4e62-a4e8-b15d8183e10e",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "",
+      "project": "C:\\Users\\RahulRaj1\\Desktop\\expense-tracker",
+      "branch": "Unknown",
+      "startTime": 1796195578586,
+      "durationMs": 0,
+      "turns": 0,
+      "fileOps": 0,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 0,
+      "toolCallsSuccess": 0,
+      "toolCallsFailure": 0,
+      "models": [],
+      "languages": [],
+      "tools": [],
+      "tokens": {
+        "input": 8,
+        "output": 2237,
+        "cacheRead": 154719,
+        "cacheCreation": 55424,
+        "cacheCreation1h": 55424,
+        "total": 212388
+      },
+      "costUSD": 0.30252838000000004,
+      "cacheReadCostUSD": 0.03403818000000001,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-5",
+          "tokens": {
+            "input": 8,
+            "output": 2237,
+            "cacheRead": 154719,
+            "cacheCreation": 55424,
+            "cacheCreation1h": 55424,
+            "total": 212388
+          },
+          "costUSD": 0.30252838000000004,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\RahulRaj1\\.claude\\projects\\C--Users-RahulRaj1-Desktop-expense-tracker\\61242412-0440-40d9-9af3-beb13f15fb53.jsonl",
+      "costSeries": [
+        {
+          "t": 1796191213237,
+          "cost": 0.20643480000000003,
+          "tokens": 46327
+        },
+        {
+          "t": 1796191218427,
+          "cost": 0.25612202,
+          "tokens": 100874
+        },
+        {
+          "t": 1796191229362,
+          "cost": 0.27028584,
+          "tokens": 155492
+        },
+        {
+          "t": 1796191246516,
+          "cost": 0.30252838,
+          "tokens": 212388
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.2750258,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1796195578586,
+      "rootOwnTokens": {
+        "input": 8,
+        "output": 2237,
+        "cacheRead": 154719,
+        "cacheCreation": 55424,
+        "cacheCreation1h": 55424,
+        "total": 212388
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1796191213237,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.2064348,
+          "tokens": 46327
+        },
+        {
+          "t": 1796191218427,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.04968722,
+          "tokens": 54547
+        },
+        {
+          "t": 1796191229362,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01416382,
+          "tokens": 54618
+        },
+        {
+          "t": 1796191246516,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.03224254,
+          "tokens": 56896
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

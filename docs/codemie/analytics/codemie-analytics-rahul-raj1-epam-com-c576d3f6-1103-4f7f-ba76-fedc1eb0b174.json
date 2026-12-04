@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-04T12:21:36.360Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 3049715,
+      "turns": 16,
+      "files": 3,
+      "netLines": 156,
+      "toolCallsTotal": 13,
+      "toolSuccessRate": 92.3,
+      "totalCostUSD": 0.52964604,
+      "cacheReadCostUSD": 0.19125304000000004,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "rahul_raj1@epam.com",
+    "periodStart": "2026-12-04T11:30:41.854Z",
+    "periodEnd": "2026-12-04T12:21:31.569Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "c576d3f6-1103-4f7f-ba76-fedc1eb0b174",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "/seed-user",
+      "project": "C:\\Users\\RahulRaj1\\Desktop\\expense-tracker",
+      "branch": "main",
+      "startTime": 1796383841854,
+      "durationMs": 3049715,
+      "turns": 16,
+      "fileOps": 3,
+      "linesAdded": 156,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 156,
+      "filesChanged": 2,
+      "filesWritten": 2,
+      "filesEdited": 0,
+      "toolCallsTotal": 13,
+      "toolCallsSuccess": 12,
+      "toolCallsFailure": 1,
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "languages": [
+        "python"
+      ],
+      "tools": [
+        {
+          "toolName": "Bash",
+          "totalCalls": 9,
+          "successCount": 8,
+          "failureCount": 1,
+          "successRate": 88.88888888888889
+        },
+        {
+          "toolName": "Write",
+          "totalCalls": 2,
+          "successCount": 2,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Skill",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Read",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 32,
+        "output": 5897,
+        "cacheRead": 869332,
+        "cacheCreation": 62149,
+        "cacheCreation1h": 62149,
+        "total": 937410
+      },
+      "costUSD": 0.52964604,
+      "cacheReadCostUSD": 0.19125304000000004,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-5",
+          "tokens": {
+            "input": 32,
+            "output": 5897,
+            "cacheRead": 869332,
+            "cacheCreation": 62149,
+            "cacheCreation1h": 62149,
+            "total": 937410
+          },
+          "costUSD": 0.52964604,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\RahulRaj1\\.claude\\projects\\C--Users-RahulRaj1-Desktop-expense-tracker\\2a48a113-8ed3-4fae-8fff-84685dd3807b.jsonl",
+      "costSeries": [
+        {
+          "t": 1796385025018,
+          "cost": 0.236049,
+          "tokens": 53527
+        },
+        {
+          "t": 1796385035888,
+          "cost": 0.25033448,
+          "tokens": 107275
+        },
+        {
+          "t": 1796385053474,
+          "cost": 0.28689738000000004,
+          "tokens": 163939
+        },
+        {
+          "t": 1796385407934,
+          "cost": 0.30933584000000003,
+          "tokens": 220907
+        },
+        {
+          "t": 1796385421598,
+          "cost": 0.32508080000000006,
+          "tokens": 278144
+        },
+        {
+          "t": 1796385425615,
+          "cost": 0.34041018000000006,
+          "tokens": 335632
+        },
+        {
+          "t": 1796385434511,
+          "cost": 0.35994574000000007,
+          "tokens": 393701
+        },
+        {
+          "t": 1796385550248,
+          "cost": 0.37685384000000005,
+          "tokens": 451936
+        },
+        {
+          "t": 1796385567006,
+          "cost": 0.39208092000000005,
+          "tokens": 510358
+        },
+        {
+          "t": 1796385576110,
+          "cost": 0.40730492000000007,
+          "tokens": 568951
+        },
+        {
+          "t": 1796386536664,
+          "cost": 0.42578294000000005,
+          "tokens": 628438
+        },
+        {
+          "t": 1796386563288,
+          "cost": 0.44539484000000007,
+          "tokens": 688790
+        },
+        {
+          "t": 1796386581747,
+          "cost": 0.47514918000000006,
+          "tokens": 750574
+        },
+        {
+          "t": 1796386592072,
+          "cost": 0.49657960000000007,
+          "tokens": 812585
+        },
+        {
+          "t": 1796386622970,
+          "cost": 0.5129009600000001,
+          "tokens": 874877
+        },
+        {
+          "t": 1796386646951,
+          "cost": 0.52964604,
+          "tokens": 937410
+        }
+      ],
+      "dispatches": [
+        {
+          "kind": "command",
+          "name": "seed-user",
+          "start": 1796385019557,
+          "durationMs": 0,
+          "id": "command:9d805817-95dc-47f0-be28-ddba4c50a1fb:0",
+          "ownerAgentId": "c576d3f6-1103-4f7f-ba76-fedc1eb0b174",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "skill",
+          "name": "seed-user",
+          "start": 1796385025018,
+          "durationMs": 5950,
+          "id": "toolu_bdrk_013hbGgqkaeeAYGSsjYyXXfD",
+          "ownerAgentId": "c576d3f6-1103-4f7f-ba76-fedc1eb0b174",
+          "relationshipStatus": "root",
+          "acknowledgedAt": 1796385030968,
+          "completedAt": 1796385030968,
+          "elapsedMs": 5950,
+          "status": "completed",
+          "costUSD": 0.21459,
+          "attributionStatus": "estimated",
+          "attributionScope": "owner-window",
+          "tokens": {
+            "input": 2,
+            "output": 81,
+            "cacheRead": 0,
+            "cacheCreation": 53444,
+            "cacheCreation1h": 53444,
+            "total": 53527
+          }
+        },
+        {
+          "kind": "command",
+          "name": "seed-expense",
+          "start": 1796386528431,
+          "durationMs": 0,
+          "id": "command:9ff50a6c-9229-4291-8734-2c4532a3bf32:0",
+          "ownerAgentId": "c576d3f6-1103-4f7f-ba76-fedc1eb0b174",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "command",
+          "name": "seed-expense",
+          "start": 1796386558923,
+          "durationMs": 0,
+          "id": "command:62ad4931-2fb5-4db8-89d5-d4da67b259ed:0",
+          "ownerAgentId": "c576d3f6-1103-4f7f-ba76-fedc1eb0b174",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.48149640000000005,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1796386891569,
+      "rootOwnTokens": {
+        "input": 32,
+        "output": 5897,
+        "cacheRead": 869332,
+        "cacheCreation": 62149,
+        "cacheCreation1h": 62149,
+        "total": 937410
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1796385025018,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.236049,
+          "tokens": 53527
+        },
+        {
+          "t": 1796385035888,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01428548,
+          "tokens": 53748
+        },
+        {
+          "t": 1796385053474,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.0365629,
+          "tokens": 56664
+        },
+        {
+          "t": 1796385407934,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.02243846,
+          "tokens": 56968
+        },
+        {
+          "t": 1796385421598,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01574496,
+          "tokens": 57237
+        },
+        {
+          "t": 1796385425615,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01532938,
+          "tokens": 57488
+        },
+        {
+          "t": 1796385434511,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01953556,
+          "tokens": 58069
+        },
+        {
+          "t": 1796385550248,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.0169081,
+          "tokens": 58235
+        },
+        {
+          "t": 1796385567006,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01522708,
+          "tokens": 58422
+        },
+        {
+          "t": 1796385576110,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.015224,
+          "tokens": 58593
+        },
+        {
+          "t": 1796386536664,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01847802,
+          "tokens": 59487
+        },
+        {
+          "t": 1796386563288,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.0196119,
+          "tokens": 60352
+        },
+        {
+          "t": 1796386581747,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.02975434,
+          "tokens": 61784
+        },
+        {
+          "t": 1796386592072,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.02143042,
+          "tokens": 62011
+        },
+        {
+          "t": 1796386622970,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01632136,
+          "tokens": 62292
+        },
+        {
+          "t": 1796386646951,
+          "model": "claude-sonnet-5",
+          "costUSD": 0.01674508,
+          "tokens": 62533
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [
+        {
+          "name": "seed-user",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0
+        }
+      ],
+      "agentInvocations": [],
+      "commandInvocations": [
+        {
+          "name": "seed-expense",
+          "totalCalls": 2,
+          "successCount": 2,
+          "failureCount": 0
+        },
+        {
+          "name": "seed-user",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0
+        }
+      ],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}
