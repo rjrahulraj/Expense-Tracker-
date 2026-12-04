@@ -1,10 +1,16 @@
 from flask import Flask, render_template
 
+from database.db import get_db, init_db, seed_db
+
 app = Flask(__name__)
+
+with app.app_context():
+    init_db()
+    seed_db()
 
 
 # ------------------------------------------------------------------ #
-# Routes                                                              #
+# Routes                                                             #
 # ------------------------------------------------------------------ #
 
 @app.route("/")
