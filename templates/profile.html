@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Your Profile — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+    <div class="profile-container">
+
+        <div class="auth-card profile-info-card">
+            <div class="profile-avatar">{{ initials }}</div>
+            <div>
+                <div class="profile-name">{{ user["name"] }}</div>
+                <div class="profile-email">{{ user["email"] }}</div>
+                <div class="profile-member-since">Member since {{ member_since or "—" }}</div>
+            </div>
+        </div>
+
+        <!-- PLACEHOLDER DATA: replace with real queries in Steps 7-9 -->
+
+        <div class="profile-stats">
+            <div class="profile-stat">
+                <div class="profile-stat-label">Total spent</div>
+                <div class="profile-stat-value">₹6,220.50</div>
+            </div>
+            <div class="profile-stat">
+                <div class="profile-stat-label">Transactions</div>
+                <div class="profile-stat-value">8</div>
+            </div>
+            <div class="profile-stat">
+                <div class="profile-stat-label">Top category</div>
+                <div class="profile-stat-value">Shopping</div>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h2 class="profile-card-title">Recent transactions</h2>
+            <div class="profile-table-scroll">
+                <table class="profile-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>18 Dec 2026</td>
+                            <td>Dinner with friends</td>
+                            <td><span class="category-badge category-badge--accent">Food</span></td>
+                            <td class="profile-amount">₹600.00</td>
+                        </tr>
+                        <tr>
+                            <td>15 Dec 2026</td>
+                            <td>Miscellaneous</td>
+                            <td><span class="category-badge category-badge--neutral">Other</span></td>
+                            <td class="profile-amount">₹200.00</td>
+                        </tr>
+                        <tr>
+                            <td>12 Dec 2026</td>
+                            <td>New shoes</td>
+                            <td><span class="category-badge category-badge--amber">Shopping</span></td>
+                            <td class="profile-amount">₹2,200.00</td>
+                        </tr>
+                        <tr>
+                            <td>10 Dec 2026</td>
+                            <td>Movie tickets</td>
+                            <td><span class="category-badge category-badge--neutral">Entertainment</span></td>
+                            <td class="profile-amount">₹350.00</td>
+                        </tr>
+                        <tr>
+                            <td>08 Dec 2026</td>
+                            <td>Pharmacy</td>
+                            <td><span class="category-badge category-badge--accent">Health</span></td>
+                            <td class="profile-amount">₹800.00</td>
+                        </tr>
+                        <tr>
+                            <td>05 Dec 2026</td>
+                            <td>Electricity bill</td>
+                            <td><span class="category-badge category-badge--amber">Bills</span></td>
+                            <td class="profile-amount">₹1,500.00</td>
+                        </tr>
+                        <tr>
+                            <td>03 Dec 2026</td>
+                            <td>Cab fare</td>
+                            <td><span class="category-badge category-badge--neutral">Transport</span></td>
+                            <td class="profile-amount">₹120.50</td>
+                        </tr>
+                        <tr>
+                            <td>01 Dec 2026</td>
+                            <td>Groceries</td>
+                            <td><span class="category-badge category-badge--accent">Food</span></td>
+                            <td class="profile-amount">₹450.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h2 class="profile-card-title">Spending by category</h2>
+            <div class="profile-bars">
+                <div class="profile-bar-row">
+                    <span class="profile-bar-label">Shopping</span>
+                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 35%"></span></span>
+                    <span class="profile-bar-amount">₹2,200.00</span>
+                </div>
+                <div class="profile-bar-row">
+                    <span class="profile-bar-label">Bills</span>
+                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 24%"></span></span>
+                    <span class="profile-bar-amount">₹1,500.00</span>
+                </div>
+                <div class="profile-bar-row">
+                    <span class="profile-bar-label">Food</span>
+                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 17%"></span></span>
+                    <span class="profile-bar-amount">₹1,050.00</span>
+                </div>
+                <div class="profile-bar-row">
+                    <span class="profile-bar-label">Health</span>
+                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 13%"></span></span>
+                    <span class="profile-bar-amount">₹800.00</span>
+                </div>
+                <div class="profile-bar-row">
+                    <span class="profile-bar-label">Entertainment</span>
+                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 6%"></span></span>
+                    <span class="profile-bar-amount">₹350.00</span>
+                </div>
+                <div class="profile-bar-row">
+                    <span class="profile-bar-label">Other</span>
+                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 3%"></span></span>
+                    <span class="profile-bar-amount">₹200.00</span>
+                </div>
+                <div class="profile-bar-row">
+                    <span class="profile-bar-label">Transport</span>
+                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 2%"></span></span>
+                    <span class="profile-bar-amount">₹120.50</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- END PLACEHOLDER DATA -->
+
+    </div>
+</section>
+
+{% endblock %}

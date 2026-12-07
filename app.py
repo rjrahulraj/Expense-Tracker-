@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from datetime import datetime
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -26,7 +27,7 @@ def landing():
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if session.get("user_id"):
-        return redirect(url_for("landing"))
+        return redirect(url_for("profile"))
 
     if request.method == "GET":
         return render_template("register.html")
@@ -78,7 +79,7 @@ def register():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if session.get("user_id"):
-        return redirect(url_for("landing"))
+        return redirect(url_for("profile"))
 
     if request.method == "GET":
         return render_template("login.html")
@@ -107,7 +108,7 @@ def login():
     session["user_id"] = user["id"]
     session["user_name"] = user["name"]
     flash(f"Welcome back, {user['name']}.", "success")
-    return redirect(url_for("landing"))
+    return redirect(url_for("profile"))
 
 
 @app.route("/terms")
@@ -133,7 +134,37 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    return "Profile page — coming in Step 4"
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+
+    conn = get_db()
+    try:
+        user = conn.execute(
+            "SELECT id, name, email, created_at FROM users WHERE id = ?",
+            (session["user_id"],),
+        ).fetchone()
+    finally:
+        conn.close()
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    parts = (user["name"] or "").split()
+    initials = "".join(p[0] for p in parts[:2]).upper() or "?"
+
+    member_since = None
+    if user["created_at"]:
+        try:
+            member_since = datetime.strptime(
+                user["created_at"], "%Y-%m-%d %H:%M:%S"
+            ).strftime("%d %b %Y")
+        except (ValueError, TypeError):
+            member_since = None
+
+    return render_template(
+        "profile.html", user=user, member_since=member_since, initials=initials
+    )
 
 
 @app.route("/expenses/add")

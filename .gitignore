@@ -13,3 +13,8 @@ __pycache__/
 file.txt
 prompt.txt
 instructions.txt
+docs/codemie/analytics/
+.codemie/
+.pytest_cache/
+._*
+.claude/settings.local.json
