@@ -823,6 +823,11 @@ a { color: inherit; text-decoration: none; }
     overflow-x: auto;
 }
 
+.profile-empty-state {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+}
+
 .profile-table {
     width: 100%;
     min-width: 480px;
