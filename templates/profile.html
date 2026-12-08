@@ -16,25 +16,24 @@
             </div>
         </div>
 
-        <!-- PLACEHOLDER DATA: replace with real queries in Steps 7-9 -->
-
         <div class="profile-stats">
             <div class="profile-stat">
                 <div class="profile-stat-label">Total spent</div>
-                <div class="profile-stat-value">₹6,220.50</div>
+                <div class="profile-stat-value">₹{{ total_spent|inr }}</div>
             </div>
             <div class="profile-stat">
                 <div class="profile-stat-label">Transactions</div>
-                <div class="profile-stat-value">8</div>
+                <div class="profile-stat-value">{{ transaction_count }}</div>
             </div>
             <div class="profile-stat">
                 <div class="profile-stat-label">Top category</div>
-                <div class="profile-stat-value">Shopping</div>
+                <div class="profile-stat-value">{{ top_category }}</div>
             </div>
         </div>
 
         <div class="profile-card">
             <h2 class="profile-card-title">Recent transactions</h2>
+            {% if recent_expenses %}
             <div class="profile-table-scroll">
                 <table class="profile-table">
                     <thead>
@@ -46,101 +45,42 @@
                         </tr>
                     </thead>
                     <tbody>
+                        {% for expense in recent_expenses %}
                         <tr>
-                            <td>18 Dec 2026</td>
-                            <td>Dinner with friends</td>
-                            <td><span class="category-badge category-badge--accent">Food</span></td>
-                            <td class="profile-amount">₹600.00</td>
+                            <td>{{ expense.date }}</td>
+                            <td>{{ expense.description }}</td>
+                            <td>
+                                <span class="category-badge {{ ['category-badge--accent', 'category-badge--amber', 'category-badge--neutral'][loop.index0 % 3] }}">
+                                    {{ expense.category }}
+                                </span>
+                            </td>
+                            <td class="profile-amount">₹{{ expense.amount|inr }}</td>
                         </tr>
-                        <tr>
-                            <td>15 Dec 2026</td>
-                            <td>Miscellaneous</td>
-                            <td><span class="category-badge category-badge--neutral">Other</span></td>
-                            <td class="profile-amount">₹200.00</td>
-                        </tr>
-                        <tr>
-                            <td>12 Dec 2026</td>
-                            <td>New shoes</td>
-                            <td><span class="category-badge category-badge--amber">Shopping</span></td>
-                            <td class="profile-amount">₹2,200.00</td>
-                        </tr>
-                        <tr>
-                            <td>10 Dec 2026</td>
-                            <td>Movie tickets</td>
-                            <td><span class="category-badge category-badge--neutral">Entertainment</span></td>
-                            <td class="profile-amount">₹350.00</td>
-                        </tr>
-                        <tr>
-                            <td>08 Dec 2026</td>
-                            <td>Pharmacy</td>
-                            <td><span class="category-badge category-badge--accent">Health</span></td>
-                            <td class="profile-amount">₹800.00</td>
-                        </tr>
-                        <tr>
-                            <td>05 Dec 2026</td>
-                            <td>Electricity bill</td>
-                            <td><span class="category-badge category-badge--amber">Bills</span></td>
-                            <td class="profile-amount">₹1,500.00</td>
-                        </tr>
-                        <tr>
-                            <td>03 Dec 2026</td>
-                            <td>Cab fare</td>
-                            <td><span class="category-badge category-badge--neutral">Transport</span></td>
-                            <td class="profile-amount">₹120.50</td>
-                        </tr>
-                        <tr>
-                            <td>01 Dec 2026</td>
-                            <td>Groceries</td>
-                            <td><span class="category-badge category-badge--accent">Food</span></td>
-                            <td class="profile-amount">₹450.00</td>
-                        </tr>
+                        {% endfor %}
                     </tbody>
                 </table>
             </div>
+            {% else %}
+            <p class="profile-empty-state">No expenses yet.</p>
+            {% endif %}
         </div>
 
         <div class="profile-card">
             <h2 class="profile-card-title">Spending by category</h2>
+            {% if category_breakdown %}
             <div class="profile-bars">
+                {% for category in category_breakdown %}
                 <div class="profile-bar-row">
-                    <span class="profile-bar-label">Shopping</span>
-                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 35%"></span></span>
-                    <span class="profile-bar-amount">₹2,200.00</span>
+                    <span class="profile-bar-label">{{ category.name }}</span>
+                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: {{ category.pct }}%"></span></span>
+                    <span class="profile-bar-amount">₹{{ category.amount|inr }}</span>
                 </div>
-                <div class="profile-bar-row">
-                    <span class="profile-bar-label">Bills</span>
-                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 24%"></span></span>
-                    <span class="profile-bar-amount">₹1,500.00</span>
-                </div>
-                <div class="profile-bar-row">
-                    <span class="profile-bar-label">Food</span>
-                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 17%"></span></span>
-                    <span class="profile-bar-amount">₹1,050.00</span>
-                </div>
-                <div class="profile-bar-row">
-                    <span class="profile-bar-label">Health</span>
-                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 13%"></span></span>
-                    <span class="profile-bar-amount">₹800.00</span>
-                </div>
-                <div class="profile-bar-row">
-                    <span class="profile-bar-label">Entertainment</span>
-                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 6%"></span></span>
-                    <span class="profile-bar-amount">₹350.00</span>
-                </div>
-                <div class="profile-bar-row">
-                    <span class="profile-bar-label">Other</span>
-                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 3%"></span></span>
-                    <span class="profile-bar-amount">₹200.00</span>
-                </div>
-                <div class="profile-bar-row">
-                    <span class="profile-bar-label">Transport</span>
-                    <span class="profile-bar-track"><span class="profile-bar-fill" style="width: 2%"></span></span>
-                    <span class="profile-bar-amount">₹120.50</span>
-                </div>
+                {% endfor %}
             </div>
+            {% else %}
+            <p class="profile-empty-state">No expenses yet.</p>
+            {% endif %}
         </div>
-
-        <!-- END PLACEHOLDER DATA -->
 
     </div>
 </section>
