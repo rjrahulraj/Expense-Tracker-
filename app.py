@@ -1,11 +1,16 @@
 import os
 import sqlite3
-from datetime import datetime
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from database.db import get_db, init_db, seed_db
+from database.queries import (
+    get_category_breakdown,
+    get_recent_transactions,
+    get_summary_stats,
+    get_user_by_id,
+)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-insecure-secret-key")
@@ -13,6 +18,11 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-insecure-secret-key")
 with app.app_context():
     init_db()
     seed_db()
+
+
+@app.template_filter("inr")
+def inr(value):
+    return f"{value:,.2f}"
 
 
 # ------------------------------------------------------------------ #
@@ -137,14 +147,8 @@ def profile():
     if not session.get("user_id"):
         return redirect(url_for("login"))
 
-    conn = get_db()
-    try:
-        user = conn.execute(
-            "SELECT id, name, email, created_at FROM users WHERE id = ?",
-            (session["user_id"],),
-        ).fetchone()
-    finally:
-        conn.close()
+    user_id = session["user_id"]
+    user = get_user_by_id(user_id)
 
     if user is None:
         session.clear()
@@ -153,17 +157,20 @@ def profile():
     parts = (user["name"] or "").split()
     initials = "".join(p[0] for p in parts[:2]).upper() or "?"
 
-    member_since = None
-    if user["created_at"]:
-        try:
-            member_since = datetime.strptime(
-                user["created_at"], "%Y-%m-%d %H:%M:%S"
-            ).strftime("%d %b %Y")
-        except (ValueError, TypeError):
-            member_since = None
+    stats = get_summary_stats(user_id)
+    recent_expenses = get_recent_transactions(user_id)
+    category_breakdown = get_category_breakdown(user_id)
 
     return render_template(
-        "profile.html", user=user, member_since=member_since, initials=initials
+        "profile.html",
+        user=user,
+        member_since=user["member_since"],
+        initials=initials,
+        total_spent=stats["total_spent"],
+        transaction_count=stats["transaction_count"],
+        top_category=stats["top_category"],
+        recent_expenses=recent_expenses,
+        category_breakdown=category_breakdown,
     )
 
 
