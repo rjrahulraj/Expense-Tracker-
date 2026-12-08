@@ -16,6 +16,29 @@
             </div>
         </div>
 
+        <form method="GET" class="profile-card profile-filter">
+            {% if filter_error %}
+            <div class="alert alert-danger">
+                <span>{{ filter_error }}</span>
+                <button type="button" class="alert-close" aria-label="Dismiss">&times;</button>
+            </div>
+            {% endif %}
+            <div class="profile-filter-fields">
+                <div class="form-group">
+                    <label for="start_date">From</label>
+                    <input type="date" id="start_date" name="start_date" class="form-input"
+                           value="{{ start_date or '' }}" {% if end_date %}max="{{ end_date }}"{% endif %}>
+                </div>
+                <div class="form-group">
+                    <label for="end_date">To</label>
+                    <input type="date" id="end_date" name="end_date" class="form-input"
+                           value="{{ end_date or '' }}" {% if start_date %}min="{{ start_date }}"{% endif %}>
+                </div>
+                <button type="submit" class="btn-submit profile-filter-submit">Apply</button>
+                <a href="{{ url_for('profile') }}" class="profile-filter-clear">Clear</a>
+            </div>
+        </form>
+
         <div class="profile-stats">
             <div class="profile-stat">
                 <div class="profile-stat-label">Total spent</div>
