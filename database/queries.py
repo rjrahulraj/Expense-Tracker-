@@ -3,6 +3,19 @@ from datetime import datetime
 from database.db import get_db
 
 
+def _expense_filter(user_id, start_date=None, end_date=None):
+    # Returns a fixed SQL fragment plus its params — dates are never put into the SQL string.
+    clause = "WHERE user_id = ?"
+    params = [user_id]
+    if start_date:
+        clause += " AND date >= ?"
+        params.append(start_date)
+    if end_date:
+        clause += " AND date <= ?"
+        params.append(end_date)
+    return clause, params
+
+
 def get_user_by_id(user_id):
     """Return {"name", "email", "member_since"} for user_id, or None if no such user.
 
@@ -32,19 +45,22 @@ def get_user_by_id(user_id):
     return {"name": row["name"], "email": row["email"], "member_since": member_since}
 
 
-def get_recent_transactions(user_id, limit=10):
+def get_recent_transactions(user_id, limit=10, start_date=None, end_date=None):
     """Return up to `limit` of user_id's expenses, newest first.
 
     Each item: {"date", "description", "category", "amount"}.
     `date` is formatted "DD Mon YYYY" (e.g. "07 Dec 2026"). Empty list if
-    the user has no expenses.
+    the user has no expenses. Optional start_date/end_date (YYYY-MM-DD)
+    are inclusive bounds.
     """
+    where, params = _expense_filter(user_id, start_date, end_date)
     conn = get_db()
     try:
         rows = conn.execute(
             "SELECT date, description, category, amount FROM expenses "
-            "WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT ?",
-            (user_id, limit),
+            + where
+            + " ORDER BY date DESC, id DESC LIMIT ?",
+            params + [limit],
         ).fetchall()
     finally:
         conn.close()
@@ -66,29 +82,31 @@ def get_recent_transactions(user_id, limit=10):
     return transactions
 
 
-def get_summary_stats(user_id):
+def get_summary_stats(user_id, start_date=None, end_date=None):
     """Return {"total_spent", "transaction_count", "top_category"} for user_id.
 
     total_spent is a float, transaction_count an int, top_category a
-    string (the category with the highest total amount) or "—" if the
-    user has no expenses. With no expenses: {"total_spent": 0,
-    "transaction_count": 0, "top_category": "—"}.
+    string (the category with the highest total amount, ties broken
+    alphabetically) or "—" if the user has no expenses. With no expenses:
+    {"total_spent": 0, "transaction_count": 0, "top_category": "—"}.
+    Optional start_date/end_date (YYYY-MM-DD) are inclusive bounds.
     """
+    where, params = _expense_filter(user_id, start_date, end_date)
     conn = get_db()
     try:
         total_row = conn.execute(
-            "SELECT COALESCE(SUM(amount), 0) AS total FROM expenses "
-            "WHERE user_id = ?",
-            (user_id,),
+            "SELECT COALESCE(SUM(amount), 0) AS total FROM expenses " + where,
+            params,
         ).fetchone()
         count_row = conn.execute(
-            "SELECT COUNT(*) AS count FROM expenses WHERE user_id = ?",
-            (user_id,),
+            "SELECT COUNT(*) AS count FROM expenses " + where,
+            params,
         ).fetchone()
         top_category_row = conn.execute(
             "SELECT category, SUM(amount) AS total FROM expenses "
-            "WHERE user_id = ? GROUP BY category ORDER BY total DESC LIMIT 1",
-            (user_id,),
+            + where
+            + " GROUP BY category ORDER BY total DESC, category ASC LIMIT 1",
+            params,
         ).fetchone()
     finally:
         conn.close()
@@ -106,20 +124,23 @@ def get_summary_stats(user_id):
     }
 
 
-def get_category_breakdown(user_id):
+def get_category_breakdown(user_id, start_date=None, end_date=None):
     """Return a list of {"name", "amount", "pct"} for user_id, ordered by amount DESC.
 
     pct values are integers that sum to exactly 100: round each
     category's raw percentage of total_spent, then adjust the largest
     category's pct by whatever remainder is needed to make the sum 100.
-    Empty list if the user has no expenses.
+    Empty list if the user has no expenses. Optional start_date/end_date
+    (YYYY-MM-DD) are inclusive bounds.
     """
+    where, params = _expense_filter(user_id, start_date, end_date)
     conn = get_db()
     try:
         rows = conn.execute(
             "SELECT category, SUM(amount) AS total FROM expenses "
-            "WHERE user_id = ? GROUP BY category ORDER BY total DESC",
-            (user_id,),
+            + where
+            + " GROUP BY category ORDER BY total DESC",
+            params,
         ).fetchall()
     finally:
         conn.close()

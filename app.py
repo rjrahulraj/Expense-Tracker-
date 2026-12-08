@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from datetime import datetime
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -23,6 +24,11 @@ with app.app_context():
 @app.template_filter("inr")
 def inr(value):
     return f"{value:,.2f}"
+
+
+def _normalize_date(value):
+    # "2026-1-5" -> "2026-01-05" so string comparison in SQL stays correct; raises ValueError
+    return datetime.strptime(value, "%Y-%m-%d").date().isoformat()
 
 
 # ------------------------------------------------------------------ #
@@ -157,9 +163,34 @@ def profile():
     parts = (user["name"] or "").split()
     initials = "".join(p[0] for p in parts[:2]).upper() or "?"
 
-    stats = get_summary_stats(user_id)
-    recent_expenses = get_recent_transactions(user_id)
-    category_breakdown = get_category_breakdown(user_id)
+    raw_start = request.args.get("start_date", "").strip() or None
+    raw_end = request.args.get("end_date", "").strip() or None
+
+    filter_error = None
+    start_date = end_date = None
+    try:
+        start_date = _normalize_date(raw_start) if raw_start else None
+        end_date = _normalize_date(raw_end) if raw_end else None
+    except ValueError:
+        filter_error = "Enter dates as YYYY-MM-DD."
+
+    if not filter_error and start_date and end_date and start_date > end_date:
+        filter_error = "Start date must be on or before end date."
+
+    # On a bad filter, show all-time data but keep what the user typed so they can fix it.
+    if filter_error:
+        start_date, end_date = None, None
+
+    stats = get_summary_stats(user_id, start_date=start_date, end_date=end_date)
+    recent_expenses = get_recent_transactions(
+        user_id, start_date=start_date, end_date=end_date
+    )
+    category_breakdown = get_category_breakdown(
+        user_id, start_date=start_date, end_date=end_date
+    )
+
+    if filter_error:
+        start_date, end_date = raw_start, raw_end
 
     return render_template(
         "profile.html",
@@ -171,6 +202,9 @@ def profile():
         top_category=stats["top_category"],
         recent_expenses=recent_expenses,
         category_breakdown=category_breakdown,
+        start_date=start_date,
+        end_date=end_date,
+        filter_error=filter_error,
     )
 
 
