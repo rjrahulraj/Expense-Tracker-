@@ -1,9 +1,15 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git status:*)", "Bash(git log:*)", "Bash(git diff:*)",
-      "Bash(git branch:*)", "Bash(git push:*)",
-      "Bash(gh pr create:*)", "Bash(gh pr list:*)", "Bash(gh repo view:*)"
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh repo view:*)"
     ]
-  }
+  },
+  "enabledPlugins": {}
 }

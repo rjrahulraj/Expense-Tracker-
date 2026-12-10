@@ -113,6 +113,8 @@ a { color: inherit; text-decoration: none; }
 
 .nav-cta:hover { background: var(--accent) !important; }
 
+.nav-links a.active { color: var(--ink); font-weight: 600; }
+
 /* ------------------------------------------------------------------ */
 /* Main                                                                */
 /* ------------------------------------------------------------------ */
@@ -947,6 +949,225 @@ a { color: inherit; text-decoration: none; }
 .profile-filter-clear:hover { color: var(--accent); }
 
 /* ------------------------------------------------------------------ */
+/* Analytics (coming soon)                                             */
+/* ------------------------------------------------------------------ */
+
+.analytics-hero {
+    padding: 56px 64px;
+    min-height: 576px;
+    display: flex;
+    align-items: center;
+}
+
+.analytics-hero-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 72px;
+}
+
+.analytics-copy {
+    flex: 0 0 468px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.analytics-copy-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.analytics-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f9e8df;
+    color: #a83b1e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: 1.35px;
+    padding: 6px 12px 6px 11px;
+    border-radius: 100px;
+}
+
+.analytics-title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 66px;
+    letter-spacing: -3.8px;
+    color: #20211c;
+    white-space: nowrap;
+}
+
+.analytics-title-accent { color: #a83b1e; }
+
+.analytics-subtitle {
+    width: 450px;
+    max-width: 100%;
+    font-size: 17px;
+    line-height: 27px;
+    color: #595952;
+}
+
+.analytics-signup {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.analytics-signup-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.analytics-email-field {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 277px;
+    height: 48px;
+    padding: 0 13px;
+    background: #fffefa;
+    border: 1px solid #dcdad1;
+    border-radius: 9px;
+    transition: border-color 0.2s;
+}
+
+.analytics-email-field:focus-within { border-color: #a83b1e; }
+
+.analytics-email-field img { flex-shrink: 0; }
+
+.analytics-email-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink);
+}
+
+.analytics-email-input::placeholder { color: #595952; }
+
+.analytics-notify-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 16px;
+    background: #a83b1e;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.analytics-notify-btn:hover { background: #8c3017; }
+
+.analytics-signup-helper {
+    font-size: 12px;
+    line-height: 18px;
+    color: #595952;
+}
+
+.analytics-chart-card {
+    flex: 1 1 0;
+    min-width: 0;
+    background: #21231f;
+    border-radius: 21px;
+    padding: 24px 22px 23px;
+}
+
+.analytics-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 0 15px;
+}
+
+.analytics-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.analytics-chart-title {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    color: #fcfbf5;
+}
+
+.analytics-sample-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 1px solid #45483f;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 13px;
+    letter-spacing: 0.85px;
+    color: #bcbeb0;
+    white-space: nowrap;
+}
+
+.analytics-chart-plot {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.analytics-chart-yaxis {
+    flex-shrink: 0;
+    width: 27px;
+    height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 10px;
+    line-height: 12px;
+    color: #bcbeb0;
+    white-space: nowrap;
+}
+
+.analytics-chart-series {
+    display: block;
+    flex: 0 1 501px;
+    min-width: 0;
+    max-width: 501px;
+    height: 132px;
+}
+
+.analytics-chart-xaxis {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 36px;
+    font-size: 10px;
+    line-height: 14px;
+    color: #bcbeb0;
+    white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -959,6 +1180,11 @@ a { color: inherit; text-decoration: none; }
 
     .profile-stats { grid-template-columns: 1fr; }
     .profile-bar-row { grid-template-columns: 90px 1fr 80px; }
+
+    .analytics-hero { padding: 40px 32px; min-height: 0; }
+    .analytics-hero-inner { flex-direction: column; align-items: stretch; gap: 40px; }
+    .analytics-copy { flex-basis: auto; }
+    .analytics-title { font-size: clamp(2.5rem, 9vw, 4rem); white-space: normal; }
 }
 
 @media (max-width: 600px) {
@@ -972,4 +1198,10 @@ a { color: inherit; text-decoration: none; }
     .profile-info-card { gap: 0.9rem; }
     .profile-avatar { width: 52px; height: 52px; font-size: 1.2rem; }
     .profile-filter .form-group { flex-basis: 100%; }
+
+    .analytics-hero { padding: 32px 16px; }
+    .analytics-signup-row { flex-direction: column; align-items: stretch; }
+    .analytics-email-field { width: 100%; }
+    .analytics-notify-btn { justify-content: center; }
+    .analytics-chart { padding: 0; }
 }

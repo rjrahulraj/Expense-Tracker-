@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="501" height="132" viewBox="0 0 501 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Daily spending series and grid">
+<g id="Vector">
+<path d="M0 6H501Z" fill="black"/>
+<path d="M0 6H501" stroke="#45483F"/>
+</g>
+<g id="Vector_2">
+<path d="M0 46H501Z" fill="black"/>
+<path d="M0 46H501" stroke="#45483F"/>
+</g>
+<g id="Vector_3">
+<path d="M0 86H501Z" fill="black"/>
+<path d="M0 86H501" stroke="#45483F"/>
+</g>
+<g id="Vector_4">
+<path d="M0 126H501Z" fill="black"/>
+<path d="M0 126H501" stroke="#45483F"/>
+</g>
+<path id="Vector_5" d="M3 104C18 104 26 85 43 87C60 89 66 94 83 93C100 92 111 65 128 66C145 67 153 78 170 75C187 72 198 53 214 54C230 55 239 65 256 67C273 69 283 34 301 35C319 36 326 53 344 51C362 49 367 25 385 27C403 29 408 42 426 36C444 30 449 14 468 16C487 18 484 10 495 9V126H3V104Z" fill="url(#paint0_linear_0_4)"/>
+<path id="Vector_6" d="M3 104C18 104 26 85 43 87C60 89 66 94 83 93C100 92 111 65 128 66C145 67 153 78 170 75C187 72 198 53 214 54C230 55 239 65 256 67C273 69 283 34 301 35C319 36 326 53 344 51C362 49 367 25 385 27C403 29 408 42 426 36C444 30 449 14 468 16C487 18 484 10 495 9" stroke-width="2.5" stroke-linecap="round" stroke="#FF936D"/>
+<path id="Vector_7" d="M495 13C497.209 13 499 11.2091 499 9C499 6.79086 497.209 5 495 5C492.791 5 491 6.79086 491 9C491 11.2091 492.791 13 495 13Z" fill="#FF936D" stroke-width="1.5" stroke="#2B2E28"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="3" y1="9" x2="3" y2="126" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF936D" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#FF936D" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

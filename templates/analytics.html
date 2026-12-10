@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics — Spendly{% endblock %}
+
+{% block content %}
+<section class="analytics-hero">
+    <div class="analytics-hero-inner">
+        <div class="analytics-copy">
+            <div class="analytics-copy-text">
+                <span class="analytics-badge">
+                    <img src="{{ url_for('static', filename='img/analytics/status-dot.svg') }}" alt="" width="6" height="6">
+                    COMING SOON
+                </span>
+                <h1 class="analytics-title">
+                    See where your<br>
+                    money goes<span class="analytics-title-accent">.</span>
+                </h1>
+                <p class="analytics-subtitle">
+                    We’re working on powerful insight visualizations to help you understand your spending patterns better.
+                </p>
+            </div>
+
+            <div class="analytics-signup">
+                <form class="analytics-signup-row" onsubmit="return false;">
+                    <label class="analytics-email-field">
+                        <img src="{{ url_for('static', filename='img/analytics/email-icon.svg') }}" alt="" width="18" height="18">
+                        <input type="email" class="analytics-email-input" placeholder="Your email address" aria-label="Your email address">
+                    </label>
+                    <button type="submit" class="analytics-notify-btn">
+                        Notify me
+                        <img src="{{ url_for('static', filename='img/analytics/arrow-right.svg') }}" alt="" width="16" height="16">
+                    </button>
+                </form>
+                <p class="analytics-signup-helper">Get an email when the dashboard launches.</p>
+            </div>
+        </div>
+
+        <div class="analytics-chart-card">
+            <div class="analytics-chart">
+                <div class="analytics-chart-header">
+                    <h2 class="analytics-chart-title">Spending over time</h2>
+                    <span class="analytics-sample-badge">
+                        <img src="{{ url_for('static', filename='img/analytics/sample-indicator.svg') }}" alt="" width="5" height="5">
+                        SAMPLE DATA
+                    </span>
+                </div>
+                <div class="analytics-chart-plot">
+                    <div class="analytics-chart-yaxis">
+                        <span>&#8377;150</span>
+                        <span>&#8377;100</span>
+                        <span>&#8377;50</span>
+                        <span>&#8377;0</span>
+                    </div>
+                    <img class="analytics-chart-series" src="{{ url_for('static', filename='img/analytics/spending-series.svg') }}" alt="Sample line chart of daily spending rising across May" width="501" height="132">
+                </div>
+                <div class="analytics-chart-xaxis">
+                    <span>May 1</span>
+                    <span>May 7</span>
+                    <span>May 14</span>
+                    <span>May 21</span>
+                    <span>May 28</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
