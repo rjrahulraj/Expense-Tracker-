@@ -55,7 +55,10 @@
         </div>
 
         <div class="profile-card">
-            <h2 class="profile-card-title">Recent transactions</h2>
+            <div class="profile-card-header">
+                <h2 class="profile-card-title">Recent transactions</h2>
+                <a href="{{ url_for('add_expense') }}" class="btn-primary">Add expense</a>
+            </div>
             {% if recent_expenses %}
             <div class="profile-table-scroll">
                 <table class="profile-table">
@@ -71,7 +74,7 @@
                         {% for expense in recent_expenses %}
                         <tr>
                             <td>{{ expense.date }}</td>
-                            <td>{{ expense.description }}</td>
+                            <td>{{ expense.description or "—" }}</td>
                             <td>
                                 <span class="category-badge {{ ['category-badge--accent', 'category-badge--amber', 'category-badge--neutral'][loop.index0 % 3] }}">
                                     {{ expense.category }}
