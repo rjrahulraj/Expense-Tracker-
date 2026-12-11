@@ -4,16 +4,18 @@ import sqlite3
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
-from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from database.db import CATEGORIES, get_db, init_db, seed_db
 from database.queries import (
     get_category_breakdown,
+    get_expense_by_id,
     get_recent_transactions,
     get_summary_stats,
     get_user_by_id,
     insert_expense,
+    update_expense,
 )
 
 app = Flask(__name__)
@@ -32,6 +34,56 @@ def inr(value):
 def _normalize_date(value):
     # "2026-1-5" -> "2026-01-05" so string comparison in SQL stays correct; raises ValueError
     return datetime.strptime(value, "%Y-%m-%d").date().isoformat()
+
+
+def _submitted_values(form):
+    # What the user typed, used to re-fill the form after a validation error
+    return {
+        "amount": form.get("amount", "").strip(),
+        "category": form.get("category", ""),
+        "date": form.get("date", "").strip(),
+        "description": form.get("description", ""),
+    }
+
+
+def _validate_expense_form(form, today):
+    # Shared by add and edit so both forms enforce identical rules.
+    # Returns (cleaned_values, None) on success or (None, error_message) on the first failure.
+    raw = _submitted_values(form)
+
+    # Decimal (not float) so "1.005" is rejected for having >2 decimals instead of silently rounding
+    try:
+        amount = Decimal(raw["amount"])
+    except InvalidOperation:
+        return None, "Please enter a valid amount."
+    if not amount.is_finite() or amount <= 0:
+        return None, "Amount must be greater than zero."
+    if amount.as_tuple().exponent < -2:
+        return None, "Amount can have at most 2 decimal places."
+    # "1e999" is a finite Decimal but overflows to inf as a float, which would corrupt profile totals
+    if not math.isfinite(float(amount)):
+        return None, "Amount is too large."
+
+    if raw["category"] not in CATEGORIES:
+        return None, "Please choose a valid category."
+
+    try:
+        expense_date = _normalize_date(raw["date"])
+    except ValueError:
+        return None, "Enter the date as YYYY-MM-DD."
+    if expense_date > today:
+        return None, "Date cannot be in the future."
+
+    description = raw["description"].strip()
+    if len(description) > 200:
+        return None, "Description must be 200 characters or fewer."
+
+    return {
+        "amount": float(amount),
+        "category": raw["category"],
+        "date": expense_date,
+        "description": description or None,
+    }, None
 
 
 # ------------------------------------------------------------------ #
@@ -235,54 +287,70 @@ def add_expense():
     if request.method == "GET":
         return render_form()
 
-    raw_amount = request.form.get("amount", "").strip()
-    category = request.form.get("category", "")
-    raw_date = request.form.get("date", "").strip()
-    raw_description = request.form.get("description", "")
-    submitted = {
-        "amount": raw_amount,
-        "category": category,
-        "date": raw_date,
-        "description": raw_description,
-    }
-
-    # Decimal (not float) so "1.005" is rejected for having >2 decimals instead of silently rounding
-    try:
-        amount = Decimal(raw_amount)
-    except InvalidOperation:
-        return render_form("Please enter a valid amount.", 400, **submitted)
-    if not amount.is_finite() or amount <= 0:
-        return render_form("Amount must be greater than zero.", 400, **submitted)
-    if amount.as_tuple().exponent < -2:
-        return render_form("Amount can have at most 2 decimal places.", 400, **submitted)
-    # "1e999" is a finite Decimal but overflows to inf as a float, which would corrupt profile totals
-    if not math.isfinite(float(amount)):
-        return render_form("Amount is too large.", 400, **submitted)
-
-    if category not in CATEGORIES:
-        return render_form("Please choose a valid category.", 400, **submitted)
-
-    try:
-        expense_date = _normalize_date(raw_date)
-    except ValueError:
-        return render_form("Enter the date as YYYY-MM-DD.", 400, **submitted)
-    if expense_date > today:
-        return render_form("Date cannot be in the future.", 400, **submitted)
-
-    description = raw_description.strip()
-    if len(description) > 200:
-        return render_form("Description must be 200 characters or fewer.", 400, **submitted)
+    cleaned, error = _validate_expense_form(request.form, today)
+    if error:
+        return render_form(error, 400, **_submitted_values(request.form))
 
     insert_expense(
-        session["user_id"], float(amount), category, expense_date, description or None
+        session["user_id"],
+        cleaned["amount"],
+        cleaned["category"],
+        cleaned["date"],
+        cleaned["description"],
     )
     flash("Expense added.", "success")
     return redirect(url_for("profile"))
 
 
-@app.route("/expenses/<int:id>/edit")
+@app.route("/expenses/<int:id>/edit", methods=["GET", "POST"])
 def edit_expense(id):
-    return "Edit expense — coming in Step 8"
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+
+    # Missing and someone-else's expenses both give 404 so ids can't be probed
+    expense = get_expense_by_id(session["user_id"], id)
+    if expense is None:
+        abort(404)
+
+    today = date.today().isoformat()
+
+    def render_form(error=None, status=200, **values):
+        form = {
+            "amount": f"{expense['amount']:.2f}",
+            "category": expense["category"],
+            "date": expense["date"],
+            "description": expense["description"] or "",
+        }
+        form.update(values)
+        return render_template(
+            "edit_expense.html",
+            categories=CATEGORIES,
+            today=today,
+            expense_id=id,
+            form=form,
+            error=error,
+        ), status
+
+    if request.method == "GET":
+        return render_form()
+
+    cleaned, error = _validate_expense_form(request.form, today)
+    if error:
+        return render_form(error, 400, **_submitted_values(request.form))
+
+    changed = update_expense(
+        session["user_id"],
+        id,
+        cleaned["amount"],
+        cleaned["category"],
+        cleaned["date"],
+        cleaned["description"],
+    )
+    if changed == 0:
+        abort(404)
+
+    flash("Expense updated.", "success")
+    return redirect(url_for("profile"))
 
 
 @app.route("/expenses/<int:id>/delete")

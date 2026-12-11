@@ -59,10 +59,43 @@ def insert_expense(user_id, amount, category, date, description):
         conn.close()
 
 
+def get_expense_by_id(user_id, expense_id):
+    """Return the expense as a dict (raw YYYY-MM-DD date), or None if it
+    doesn't exist or belongs to another user — the two cases are deliberately
+    indistinguishable to callers."""
+    conn = get_db()
+    try:
+        row = conn.execute(
+            "SELECT id, amount, category, date, description FROM expenses "
+            "WHERE id = ? AND user_id = ?",
+            (expense_id, user_id),
+        ).fetchone()
+    finally:
+        conn.close()
+
+    return dict(row) if row is not None else None
+
+
+def update_expense(user_id, expense_id, amount, category, date, description):
+    """Update one of user_id's expenses. Returns the number of rows changed
+    (0 if the expense doesn't exist or isn't theirs). Caller must validate."""
+    conn = get_db()
+    try:
+        cursor = conn.execute(
+            "UPDATE expenses SET amount = ?, category = ?, date = ?, description = ? "
+            "WHERE id = ? AND user_id = ?",
+            (amount, category, date, description, expense_id, user_id),
+        )
+        conn.commit()
+        return cursor.rowcount
+    finally:
+        conn.close()
+
+
 def get_recent_transactions(user_id, limit=10, start_date=None, end_date=None):
     """Return up to `limit` of user_id's expenses, newest first.
 
-    Each item: {"date", "description", "category", "amount"}.
+    Each item: {"id", "date", "description", "category", "amount"}.
     `date` is formatted "DD Mon YYYY" (e.g. "07 Dec 2026"). Empty list if
     the user has no expenses. Optional start_date/end_date (YYYY-MM-DD)
     are inclusive bounds.
@@ -71,7 +104,7 @@ def get_recent_transactions(user_id, limit=10, start_date=None, end_date=None):
     conn = get_db()
     try:
         rows = conn.execute(
-            "SELECT date, description, category, amount FROM expenses "
+            "SELECT id, date, description, category, amount FROM expenses "
             + where
             + " ORDER BY date DESC, id DESC LIMIT ?",
             params + [limit],
@@ -86,6 +119,7 @@ def get_recent_transactions(user_id, limit=10, start_date=None, end_date=None):
         )
         transactions.append(
             {
+                "id": row["id"],
                 "date": formatted_date,
                 "description": row["description"],
                 "category": row["category"],
