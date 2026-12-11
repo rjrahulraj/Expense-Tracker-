@@ -45,6 +45,20 @@ def get_user_by_id(user_id):
     return {"name": row["name"], "email": row["email"], "member_since": member_since}
 
 
+def insert_expense(user_id, amount, category, date, description):
+    """Insert one expense for user_id. Caller must validate and normalize inputs."""
+    conn = get_db()
+    try:
+        conn.execute(
+            "INSERT INTO expenses (user_id, amount, category, date, description) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (user_id, amount, category, date, description),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def get_recent_transactions(user_id, limit=10, start_date=None, end_date=None):
     """Return up to `limit` of user_id's expenses, newest first.
 
